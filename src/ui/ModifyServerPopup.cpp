@@ -19,13 +19,13 @@ bool ModifyServerPopup::init(GDPSTypes::Server server, ServerListLayer* layer) {
     this->setTitle(this->m_isNew ? "Add Server" : "Edit Server");
     this->setID("ModifyServerPopup"_spr);
     m_closeBtn->removeFromParent();
-    m_closeBtn = CCMenuItemSpriteExtra::create(
+    auto closeBtn = CCMenuItemSpriteExtra::create(
         CircleButtonSprite::createWithSpriteFrameName("geode.loader/close.png", .9f, CircleBaseColor::DarkPurple, CircleBaseSize::Small),
         this, menu_selector(ModifyServerPopup::onClose)
     );
-    m_buttonMenu->addChildAtPosition(m_closeBtn, Anchor::TopLeft, {3.f, -3.f});
+    m_buttonMenu->addChildAtPosition(closeBtn, Anchor::TopLeft, {3.f, -3.f});
     m_buttonMenu->setID("button-menu");
-    m_closeBtn->setID("close-button");
+    closeBtn->setID("close-button");
     m_mainLayer->setID("main-layer");
     m_title->setID("title");
 
