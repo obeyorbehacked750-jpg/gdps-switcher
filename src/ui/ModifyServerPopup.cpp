@@ -4,7 +4,7 @@
 #include "utils/GDPSMain.hpp"
 #include "Types.hpp"
 #include <regex>
-#include <km7dev.server_api/include/ServerAPIEvents.hpp>
+#include <km7dev.server_api/ServerAPIEvents.hpp>
 #include "../hooks/GManager.hpp"
 
 bool ModifyServerPopup::init(GDPSTypes::Server server, ServerListLayer* layer) {
@@ -100,19 +100,19 @@ ModifyServerPopup *ModifyServerPopup::create(GDPSTypes::Server server, ServerLis
 
 void ModifyServerPopup::checkValidity() {
     auto serverValidity = GDPSMain::get()->isValidServer(m_server);
-    constexpr ccColor3B invalidColor = {255, 100, 100};
-    constexpr ccColor3B validColor   = {255, 255, 255};
+    constexpr ccColor4B invalidColor = {255, 100, 100, 255};
+    constexpr ccColor4B validColor   = {255, 255, 255, 255};
 
     if (serverValidity & GDPSTypes::ServerInvalidity::UrlInvalid) {
-        m_urlInput->getInputNode()->setLabelNormalColor(invalidColor);
+        m_urlInput->setTextColor(invalidColor);
     } else {
-        m_urlInput->getInputNode()->setLabelNormalColor(validColor);
+        m_urlInput->setTextColor(validColor);
     }
 
     if (serverValidity & GDPSTypes::ServerInvalidity::NameInvalid) {
-        m_nameInput->getInputNode()->setLabelNormalColor(invalidColor);
+        m_nameInput->setTextColor(invalidColor);
     } else {
-        m_nameInput->getInputNode()->setLabelNormalColor(validColor);
+        m_nameInput->setTextColor(validColor);
     }
 
     if (serverValidity == GDPSTypes::ServerInvalidity::Valid) {
