@@ -41,8 +41,9 @@ void GSGManager::setup() {
     GManager::setup();
 }
 
-void GSGManager::save() {
-    if (GDPSMain::get()->shouldSaveGameData()) GManager::save();
+bool GSGManager::save(bool async) {
+    if (GDPSMain::get()->shouldSaveGameData()) return GManager::save(async);
+    return false;
 }
 
 void GSGManager::updateFileNames() {
