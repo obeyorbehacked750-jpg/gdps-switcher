@@ -1,5 +1,6 @@
 #include "GManager.hpp"
 #include "../utils/GDPSMain.hpp"
+#include <filesystem>
 
 #ifdef GEODE_IS_IOS
     static constexpr const char* const gdpsesPath = "save/gdpses";
@@ -19,21 +20,21 @@ void GSGManager::setup() {
     GSGManager::Fields::m_managers.push_back(this);
 
     auto server = main->m_servers[main->m_currentServer];
-    const auto dir = geode::dirs::getSaveDir() / "gdpses" / server->saveDir;
+    const auto dir = std::filesystem::path(geode::dirs::getSaveDir().string()) / "gdpses" / server->saveDir;
 
     std::error_code err;
     if (!std::filesystem::exists(dir, err)) {
         if (err) {
             main->registerIssue(fmt::format("Failed to check if directory exists: {}", err.message()));
-            return log::error("Failed to check directory '{}', data will not save: {}", geode::utils::string::pathToString(dir), err.message());
+            return log::error("Failed to check directory '{}', data will not save: {}", dir.string(), err.message());
         }
         if (!std::filesystem::create_directory(dir, err)) {
             main->registerIssue(fmt::format("Failed to setup save file: {}", err.message()));
-            return log::error("Failed to create directory '{}', data will not save: {}", geode::utils::string::pathToString(dir), err.message());
+            return log::error("Failed to create directory '{}', data will not save: {}", dir.string(), err.message());
         }
         if (err) {
             main->registerIssue(fmt::format("Error after creating directory: {}", err.message()));
-            return log::error("Error after creating directory '{}', data will not save: {}", geode::utils::string::pathToString(dir), err.message());
+            return log::error("Error after creating directory '{}', data will not save: {}", dir.string(), err.message());
         }
     }
     m_fileName = fmt::format("{}/{}/{}", gdpsesPath, server->saveDir, m_fileName);
@@ -51,23 +52,23 @@ void GSGManager::updateFileNames() {
         const auto main = GDPSMain::get();
         auto res = main->getCurrentServer();
         if (!res) log::error("{}", res.unwrapErr());
-        auto server = res.unwrap(); // We probably should just crash if the result is Err.
-        const auto dir = geode::dirs::getSaveDir() / "gdpses" / server->saveDir;
+        auto server = res.unwrap();
+        const auto dir = std::filesystem::path(geode::dirs::getSaveDir().string()) / "gdpses" / server->saveDir;
         std::error_code err;
         if (!std::filesystem::exists(dir, err)) {
             if (err) {
                 main->registerIssue(fmt::format("Failed to check if directory exists: {}", err.message()));
-                log::error("Failed to check directory '{}', data will not save: {}", geode::utils::string::pathToString(dir), err.message());
+                log::error("Failed to check directory '{}', data will not save: {}", dir.string(), err.message());
                 continue;
             }
             if (!std::filesystem::create_directory(dir, err)) {
                 main->registerIssue(fmt::format("Failed to create directory: {}", err.message()));
-                log::error("Failed to create directory '{}', data will not save: {}", geode::utils::string::pathToString(dir), err.message());
+                log::error("Failed to create directory '{}', data will not save: {}", dir.string(), err.message());
                 continue;
             }
             if (err) {
                 main->registerIssue(fmt::format("Error after creating directory: {}", err.message()));
-                log::error("Error after creating directory '{}', data will not save: {}", geode::utils::string::pathToString(dir), err.message());
+                log::error("Error after creating directory '{}', data will not save: {}", dir.string(), err.message());
                 continue;
             }
         }
