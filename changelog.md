@@ -1,3 +1,8 @@
+# 2.1.0
+### Unofficial Migrate to Geode v6
+- <cg>Migrated to Geode v6.</c>
+- <cy>Internal changes.</c>
+
 # 2.0.0
 ### Migrate to Geode v5 and removal of legacy GDPSUtils API
 - <cg>Migrated to Geode v5.</c>
